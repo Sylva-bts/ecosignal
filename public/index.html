@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07523b">
+    <title>Mon espace — EcoSignal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a class="logoZone" href="Acceuil.html" aria-label="EcoSignal, accueil">
+            <img src="img/logo.png" alt="" width="34" height="34">
+            <h1>EcoSignal</h1>
+        </a>
+        <nav aria-label="Navigation principale">
+            <a href="index.html" class="tableauUser" aria-current="page">Tableau de bord</a>
+            <a href="signalements.html" class="signal">Mes signalements</a>
+            <a href="profil.html" class="Profil">Profil</a>
+        </nav>
+        <div class="userBadge" aria-label="Compte utilisateur"><span class="avatar">DB</span><span>Diéze</span></div>
+    </header>
+
+    <main>
+        <section class="placeUser" aria-labelledby="welcome-title">
+            <div class="welcomeAvatar">DB</div>
+            <div class="welcomeCopy">
+                <p class="eyebrow">ESPACE CITOYEN</p>
+                <h2 id="welcome-title">Bonjour, Diéze Bts !</h2>
+                <p>Ensemble, faisons de notre ville un endroit plus propre et plus sain 🌿</p>
+            </div>
+            <p class="welcomeQuote">« Une ville propre, c’est l’affaire de tous. »</p>
+        </section>
+
+        <section class="evenements" aria-label="Votre activité">
+            <div class="info1">
+                <div class="sectionHeading"><div><p class="eyebrow">VOTRE ACTIVITÉ</p><h2>Mes statistiques</h2></div></div>
+                <div class="statsGrid">
+                    <article class="stat"><span class="statIcon">♧</span><strong>3</strong><span>Signalements</span></article>
+                    <article class="stat"><span class="statIcon">✓</span><strong>1</strong><span>Résolu</span></article>
+                    <article class="stat"><span class="statIcon">◷</span><strong>2</strong><span>En cours</span></article>
+                </div>
+            </div>
+            <a class="info2" href="signalement.html">
+                <span class="quickText"><span class="eyebrow">AGIR POUR MA VILLE</span><strong>Signaler un dépôt</strong><span>Un problème repéré ? Faites-le savoir.</span><span class="quickLink">Créer un signalement <b aria-hidden="true">→</b></span></span>
+                <span class="quickIcon" aria-hidden="true">♻</span>
+            </a>
+        </section>
+
+        <section class="mds" aria-labelledby="reports-title">
+            <div class="tableHeading"><div><p class="eyebrow">SUIVI CITOYEN</p><h2 id="reports-title">Mes derniers signalements</h2></div><a href="signalements.html">Voir tout <span aria-hidden="true">→</span></a></div>
+            <table>
+                <thead><tr><th scope="col">Photo</th><th scope="col">Lieu</th><th scope="col">Date</th><th scope="col">Statut</th><th scope="col">Action</th></tr></thead>
+                <tbody>
+                    <tr><td><span class="reportThumb" aria-label="Photo du dépôt">🗑️</span></td><td><strong>Yamoussoukro</strong><small>Quartier France</small></td><td>16/11/2026<small>À 14:30</small></td><td><span class="status ongoing">En cours</span></td><td><a class="viewLink" href="signalements.html" aria-label="Voir le signalement">Voir</a></td></tr>
+                    <tr><td><span class="reportThumb alt" aria-label="Photo d'ordures">🌱</span></td><td><strong>Yamoussoukro</strong><small>Zone résidentielle</small></td><td>12/11/2026<small>À 09:15</small></td><td><span class="status resolved">Résolu</span></td><td><a class="viewLink" href="signalements.html" aria-label="Voir le signalement">Voir</a></td></tr>
+                    <tr><td><span class="reportThumb blue" aria-label="Photo d'un point de collecte">♻️</span></td><td><strong>Yamoussoukro</strong><small>Centre-ville</small></td><td>08/11/2026<small>À 17:05</small></td><td><span class="status ongoing">En cours</span></td><td><a class="viewLink" href="signalements.html" aria-label="Voir le signalement">Voir</a></td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

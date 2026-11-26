@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>page de connexion EcoSignal</title>
+    <link rel="stylesheet" href="forms.css">
+</head>
+<body>
+    <form id="formConnexion">
+        <label for="email">email</label>
+        <input type="email" class="email" id="email" name="email" placeholder="votre email" required>
+        <label for="pass">mot de passe</label>
+        <input type="password" class="pass" id="pass" name="pass" placeholder="votre mot de passe" required>
+        <input type="submit" value="se connecter">
+    </form>
+    <script>
+        document.getElementById('formConnexion').addEventListener('submit', async (e)=> {
+            e.preventDefault();
+            const data = Object.fromEntries(new FormData(e.target));
+            const res = await fetch('/connexion', {
+                method: 'POST',
+                headers: {'Content-Type':'application/json'},
+                body: JSON.stringify(data)
+            });
+            const req = await res.json();
+            alert(req.message);
+            if (res.ok) {
+                window.location.href='/index.html';
+            }else {
+                console.log(req.message);
+            }
+        });
+    </script>
+</body>
+</html>

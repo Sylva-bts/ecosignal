@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#07523b">
+  <title>Signaler un dépôt — EcoSignal</title><link rel="stylesheet" href="sigalement.css">
+</head>
+<body>
+  <div class="shell">
+    <header><a class="brand" href="Acceuil.html"><img src="img/logo.png" alt="" width="34" height="34"><span>EcoSignal<small>Associations & citoyens</small></span></a><a class="spaceLink" href="index.html">Mon espace <span>↗</span></a></header>
+    <main><a class="back" href="index.html">← &nbsp;Retour</a>
+      <section class="card">
+        <div class="intro"><span class="megaphone">📣</span><div><small class="eyebrow">AGIR POUR UN ENVIRONNEMENT PLUS SAIN</small><h1>Signaler un dépôt d'ordures</h1><p>Aidez-nous à garder votre ville propre en signalant les dépôts illégaux.</p></div></div>
+        <form id="reportForm">
+          <div class="photoArea"><label for="photo" class="photoPicker"><span class="camera">📷</span><strong id="photoTitle">Prendre une photo</strong><span id="photoHint">Touchez pour ouvrir l'appareil photo ou choisir une image</span><img id="preview" alt="Aperçu de la photo" hidden></label><input id="photo" type="file" accept="image/*" capture="environment" required><small class="support">Photo obligatoire · JPG, PNG ou WEBP · 8 Mo maximum</small></div>
+          <div class="field"><label for="location">Ma position <b>*</b></label><div class="locationLine"><input id="location" name="location" placeholder="Adresse, quartier ou repère" required><button id="locate" type="button">⌖ Utiliser ma position</button></div><small id="geoHint">Saisissez un lieu ou récupérez votre position GPS.</small></div>
+          <div class="field"><label for="description">Description <span>(facultatif)</span></label><textarea id="description" name="description" maxlength="500" rows="3" placeholder="Décrivez la situation ou ajoutez un détail utile…"></textarea><small><span id="count">0</span>/500 caractères</small></div>
+          <div class="field"><label for="type">Type de problème <b>*</b></label><select id="type" name="type" required><option value="" disabled selected>Sélectionner un type</option><option>Dépôt sauvage d'ordures</option><option>Déchets encombrants</option><option>Déchets dangereux</option><option>Caniveau ou cours d'eau obstrué</option><option>Autre problème de propreté</option></select></div>
+          <div id="message" role="status" aria-live="polite" hidden></div><button id="submit" class="submit" type="submit">➤ &nbsp;Envoyer mon signalement</button><p class="note">Votre photo et les informations fournies seront enregistrées pour le suivi de ce signalement.</p>
+        </form>
+      </section>
+    </main>
+  </div>
+<script>
+const form=document.getElementById('reportForm'), photo=document.getElementById('photo'), msg=document.getElementById('message');
+const tell=(text,kind='error')=>{msg.hidden=false;msg.className=kind;msg.textContent=text;};
+photo.addEventListener('change',()=>{const f=photo.files[0];if(!f)return;if(f.size>8*1024*1024){photo.value='';tell('La photo dépasse 8 Mo. Choisissez une image plus légère.');return;}if(!f.type.startsWith('image/')){photo.value='';tell('Choisissez un fichier image.');return;}document.getElementById('preview').src=URL.createObjectURL(f);document.getElementById('preview').hidden=false;document.getElementById('photoTitle').textContent=f.name;document.getElementById('photoHint').textContent='Touchez pour remplacer la photo';msg.hidden=true;});
+document.getElementById('description').addEventListener('input',e=>document.getElementById('count').textContent=e.target.value.length);
+document.getElementById('locate').addEventListener('click',()=>{const hint=document.getElementById('geoHint');if(!navigator.geolocation){hint.textContent='Géolocalisation indisponible : saisissez votre adresse.';return;}hint.textContent='Recherche de votre position…';navigator.geolocation.getCurrentPosition(p=>{document.getElementById('location').value=`${p.coords.latitude.toFixed(6)}, ${p.coords.longitude.toFixed(6)}`;hint.textContent='Coordonnées GPS ajoutées.';},()=>hint.textContent='Position inaccessible. Autorisez la localisation ou saisissez le lieu.',{enableHighAccuracy:true,timeout:12000});});
+form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;const file=photo.files[0];if(!file){tell('Prenez ou choisissez une photo pour continuer.');return;}const button=document.getElementById('submit');button.disabled=true;button.textContent='Envoi en cours…';try{const image=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Lecture de la photo impossible.'));reader.readAsDataURL(file);});const response=await fetch('/api/signalements',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({photo:image,location:document.getElementById('location').value.trim(),description:document.getElementById('description').value.trim(),type:document.getElementById('type').value})});const data=await response.json();if(!response.ok)throw new Error(data.message||'Enregistrement impossible.');tell('Signalement enregistré. Merci de contribuer à une ville plus propre !','success');form.reset();document.getElementById('preview').hidden=true;document.getElementById('photoTitle').textContent='Prendre une photo';document.getElementById('photoHint').textContent="Touchez pour ouvrir l'appareil photo ou choisir une image";document.getElementById('count').textContent='0';}catch(err){tell(err.message||'Erreur de connexion au serveur. Réessayez.');}finally{button.disabled=false;button.innerHTML='➤ &nbsp;Envoyer mon signalement';}});
+</script>
+</body></html>

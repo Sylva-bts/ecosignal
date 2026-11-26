@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page d'inscription EcoSignal</title>
+    <link rel="stylesheet" href="forms.css">
+</head>
+<body>
+    <form id="formInscri">
+        <label for="nom">nom</label>
+        <input type="text" placeholder="entrez votre nom" name="nom" class="nom" id="nom" required>
+        <label for="prenom">Prenom</label>
+        <input type="text" placeholder="entrez votre prenom" name="prenom" class="prenom" id="prenom" required>
+        <label for="email">email</label>
+        <input type="email" placeholder="votre email" class="email" id="email" name="email" required>
+        <label for="tele">telephone</label>
+        <input type="tel" class="tele" id="tele" name="tele" placeholder="votre numéro de tel" required>
+        <label for="pass">mot de passe</label>
+        <input type="password" placeholder="votre mot de passe" class="pass" id="pass" name="pass" minlength="8" required>
+        <label for="pass2">confirmation</label>
+        <input type="password" placeholder="confirmez votre mot de passe" class="pass" id="pass2" name="pass2" minlength="8" required>
+        <input type="submit" value="s'inscrire">
+        <a href="formConnex.html" class="conlink">Se connecter</a>
+    </form>
+    <script>
+        document.getElementById('formInscri').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = Object.fromEntries(new FormData(e.target));
+            if (data.pass !== data.pass2)
+            return alert('Mots de passe différents');
+        delete data.pass2;
+        const res = await fetch ('/inscription', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        alert(result.message);
+        if (res.ok) {
+            window.location.href = '/formConnex.html';
+        }
+        });
+    </script>
+</body>
+</html>
